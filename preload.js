@@ -3,7 +3,6 @@ const { contextBridge, ipcRenderer, webFrame } = require("electron");
 contextBridge.exposeInMainWorld("ssevsType", {
   triggerClick: (selector, index, priority) => ipcRenderer.invoke("app:ui-action", selector, index, priority),
   triggerHotkey: (key) => ipcRenderer.invoke("app:hot-action", key),
-  triggerCaptcha: (data) => ipcRenderer.invoke("app:cap-action", data),
   triggerInformer: (data) => ipcRenderer.invoke("app:info-action", data),
 });
 
