@@ -1,6 +1,6 @@
 {
-  "name": "League17",
-  "version": "1.0.9",
+  "name": "league17-helper",
+  "version": "1.0.11",
   "description": "",
   "main": "index.js",
   "scripts": {
@@ -14,7 +14,7 @@
     "javascript-obfuscator": "^5.9.0"
   },
   "build": {
-    "appId": "com.yourcompany.liga17",
+    "appId": "com.liga17.helper",
     "productName": "Лига 17",
     "directories": {
       "output": "dist"
@@ -38,12 +38,6 @@
         "releaseType": "draft"
       }
     ],
-    "win": {
-      "target": [
-        "nsis"
-      ],
-      "icon": "icon.ico"
-    },
     "nsis": {
       "oneClick": false,
       "allowElevation": true,

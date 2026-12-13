@@ -46,7 +46,6 @@ async function getBundleSource() {
 }
 
 app.whenReady().then(async () => {
-  app.setAppUserModelId("com.yourcompany.liga17");
   Menu.setApplicationMenu(null);
   powerBlockerId = powerSaveBlocker.start("prevent-app-suspension");
 

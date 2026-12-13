@@ -10,7 +10,6 @@ module.exports.informer = async (message) => {
   const notification = new Notification({
     title: "",
     body: message,
-    icon: path.join(__dirname, "icon.ico"),
   });
 
   notification.show();
