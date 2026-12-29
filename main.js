@@ -4,7 +4,7 @@ const fs = require("fs");
 const { initUpdater } = require("./services/updater.cjs");
 const { hotkey } = require("./services/hotkey.cjs");
 const { clicker } = require("./services/clicker.cjs");
-const { informer } = require("./services/notification.cjs");
+const { informer, destroyInformer } = require("./services/notification.cjs");
 
 const User_ClearAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36";
 app.userAgentFallback = User_ClearAgent;
@@ -14,6 +14,7 @@ let powerBlockerId = null;
 app.commandLine.appendSwitch("disable-background-timer-throttling");
 app.commandLine.appendSwitch("disable-backgrounding-occluded-windows");
 app.commandLine.appendSwitch("disable-renderer-backgrounding");
+app.commandLine.appendSwitch("autoplay-policy", "no-user-gesture-required");
 
 ipcMain.handle("app:ui-action", (e, selector, index) => clicker(e, selector, index));
 ipcMain.handle("app:hot-action", (e, key) => hotkey(e, key));
@@ -71,6 +72,14 @@ app.whenReady().then(async () => {
     },
   });
 
+  win.on("closed", () => {
+    destroyInformer();
+
+    if (process.platform !== "darwin") {
+      app.quit();
+    }
+  });
+
   initUpdater();
 
   session.defaultSession.setUserAgent(User_ClearAgent);
@@ -106,6 +115,8 @@ app.whenReady().then(async () => {
 });
 
 app.on("before-quit", () => {
+  destroyInformer();
+
   if (powerBlockerId) {
     powerSaveBlocker.stop(powerBlockerId);
     powerBlockerId = null;
