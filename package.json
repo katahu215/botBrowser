@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "start": "node compile.cjs && electron .",
-    "build": "node compile.cjs && electron-builder --publish always"
+    "build": "node compile.cjs && electron-builder"
   },
   "keywords": [],
   "devDependencies": {
@@ -25,6 +25,10 @@
       "services/**/*.jsc",
       "services/**/*.cjs",
       "preload.js",
+      "preload.js",
+      "notification.html",
+      "notification-preload.cjs",
+      "notification.mp3",
       "package.json",
       "!bundle.js",
       "!dist/**",
